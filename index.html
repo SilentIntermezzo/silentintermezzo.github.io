@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SILENT INTERMEZZO is a bilingual historical archive exploring Bitcoin's early evolution, its rare satoshi histories, and the emergence of Ordinals culture." />
+  <meta name="description" content="SILENT INTERMEZZO is an independent bilingual historical archive exploring Bitcoin's early evolution through rare satoshi provenance, primary records, and the emergence of on-chain culture." />
   <title>SILENT INTERMEZZO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -139,9 +139,9 @@
     }
 
     .hero-lead {
-      max-width: 520px;
+      max-width: 540px;
       font-size: 15.5px;
-      line-height: 1.75;
+      line-height: 1.78;
       color: var(--muted);
       font-weight: 300;
     }
@@ -182,12 +182,29 @@
 
     .plate-caption {
       display: flex;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 4px;
       font-size: 10.5px;
       letter-spacing: 0.12em;
       color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .plate-meta {
       text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.88;
+    }
+
+    .plate-doc {
+      font-family: var(--sans-en);
+      text-transform: none;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    html[lang="zh"] .plate-doc {
+      font-family: var(--sans-zh);
     }
 
     /* Exhibition Index */
@@ -389,21 +406,25 @@
                data-zh="比特币历史档案">AN ARCHIVE OF BITCOIN HISTORY</div>
           <h1 class="hero-title">SILENT<br />INTERMEZZO<span class="dot">.</span></h1>
           <p class="hero-lead"
-             data-en="A historical archive of Bitcoin's early evolution, its rare satoshi histories, and the emergence of on-chain culture."
-             data-zh="一份关于比特币早期演变、稀有聪历史以及链上文化兴起的历史档案。">
-            A historical archive of Bitcoin's early evolution, its rare satoshi histories, and the emergence of on-chain culture.
+             data-en="An independent historical archive exploring Bitcoin's early evolution through rare satoshi provenance, primary records, and the emergence of on-chain culture."
+             data-zh="一个独立的比特币历史档案项目，通过稀有聪溯源、一手历史记录及链上文化的兴起，探索比特币的早期演变。">
+            An independent historical archive exploring Bitcoin's early evolution through rare satoshi provenance, primary records, and the emergence of on-chain culture.
           </p>
         </div>
 
         <figure class="archive-plate">
           <div class="plate-frame">
             <img src="STRATA/2011-APR/Last_Email_2011-04-23.JPG"
-                 alt="Correspondence dated April 23, 2011"
+                 alt="Satoshi Nakamoto — Correspondence with Mike Hearn, 23 April 2011"
                  loading="lazy" />
           </div>
           <figcaption class="plate-caption">
-            <span>FIG. 01</span>
-            <span data-en="2011-04-23 / CORRESPONDENCE" data-zh="2011-04-23 / 历史书信">2011-04-23 / CORRESPONDENCE</span>
+            <span class="plate-meta"
+                  data-en="FIG. 01 / 23 APRIL 2011"
+                  data-zh="图版 01 / 2011年4月23日">FIG. 01 / 23 APRIL 2011</span>
+            <span class="plate-doc"
+                  data-en="Satoshi Nakamoto — Correspondence with Mike Hearn"
+                  data-zh="中本聪致 Mike Hearn 通信">Satoshi Nakamoto — Correspondence with Mike Hearn</span>
           </figcaption>
         </figure>
       </section>
@@ -421,9 +442,9 @@
               data-zh="静默间奏">Silent Intermezzo</h2>
           <span class="exh-years">2009 — 2013</span>
           <p class="exh-desc"
-             data-en="The formative years of Bitcoin, traced through rare satoshi histories and primary records."
-             data-zh="通过稀有聪历史与一手记录，追溯比特币的形成岁月。">
-            The formative years of Bitcoin, traced through rare satoshi histories and primary records.
+             data-en="The formative years of Bitcoin, traced through rare satoshi provenance and primary records."
+             data-zh="通过稀有聪溯源与一手历史记录，呈现比特币的形成历程。">
+            The formative years of Bitcoin, traced through rare satoshi provenance and primary records.
           </p>
           <span class="exh-status"
                 data-en="OPEN ↗"
@@ -439,7 +460,7 @@
           <span class="exh-years">2023 — 2029</span>
           <p class="exh-desc"
              data-en="The emergence of Ordinals culture, on-chain experimentation, and new forms of digital inscription."
-             data-zh="Ordinals 文化的兴起、链上实验以及新型数字铭刻形式。">
+             data-zh="Ordinals 文化的兴起、链上实验以及数字铭刻的新形式。">
             The emergence of Ordinals culture, on-chain experimentation, and new forms of digital inscription.
           </p>
           <span class="exh-status"
@@ -451,7 +472,7 @@
 
     <footer class="colophon">
       <span>CURATED ARCHIVE · <a href="https://x.com/mezzosats" target="_blank" rel="noopener">@mezzosats</a></span>
-      <span>EST. 2023—</span>
+      <span data-en="ARCHIVAL EDITION" data-zh="数字档案版">ARCHIVAL EDITION</span>
     </footer>
   </div>
 
@@ -481,23 +502,3 @@
 
         document.querySelectorAll('[data-en][data-zh]').forEach((el) => {
           const val = el.getAttribute('data-' + currentLang);
-          if (val.includes('<br')) {
-            el.innerHTML = val;
-          } else {
-            el.textContent = val;
-          }
-        });
-
-        document.getElementById('langBtn').textContent =
-          currentLang === 'en' ? '中文 / EN' : 'EN / 中文';
-      }
-
-      document.getElementById('langBtn').addEventListener('click', () => {
-        applyLang(currentLang === 'en' ? 'zh' : 'en');
-      });
-
-      applyLang(getSavedLang());
-    })();
-  </script>
-</body>
-</html>
