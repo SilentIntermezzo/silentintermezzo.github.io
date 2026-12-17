@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hall I — Silent Intermezzo: A curated historical archive of Bitcoin's early evolution (2009–2013) traced through rare satoshis and primary records." />
+  <title>Hall I: Silent Intermezzo (2009–2013)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script data-goatcounter="https://mezzosats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    :root {
+      --bg: #111113;
+      --surface: #17171a;
+      --ink: #EAE7DF;
+      --muted: #9C968B;
+      --bronze: #B77A3D;
+      --rule: rgba(234, 231, 223, 0.14);
+      --rule-strong: rgba(234, 231, 223, 0.28);
+
+      --serif-en: "Cormorant Garamond", "Libre Baskerville", Georgia, serif;
+      --sans-en: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --serif-zh: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --sans-zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans-en);
+      font-weight: 300;
+      line-height: 1.7;
+      padding: 40px 48px 80px;
+    }
+
+    html[lang="zh"] body {
+      font-family: var(--sans-zh);
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 56px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .masthead a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .masthead a:hover {
+      color: var(--ink);
+    }
+
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-family: var(--sans-en);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .hall-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--serif-en);
+      font-weight: 400;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    html[lang="zh"] h1 {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: clamp(32px, 4.5vw, 52px);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .manifesto {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 52px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .manifesto p + p {
+      margin-top: 16px;
+    }
+
+    .manifesto strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    h2 {
+      font-family: var(--serif-en);
+      font-weight: 400;
+      font-size: 30px;
+      color: var(--ink);
+      margin: 52px 0 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    html[lang="zh"] h2 {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 24px;
+    }
+
+    .chapter-box {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .chapter-title {
+      display: block;
+      font-family: var(--serif-en);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    html[lang="zh"] .chapter-title {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 20px;
+    }
+
+    .tag-highlight {
+      color: var(--bronze);
+      font-family: var(--sans-en);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 8px;
+    }
+
+    .asset-pair {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+      margin-bottom: 12px;
+    }
+
+    .sig-text {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .ref-link {
+      color: var(--bronze);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(183, 122, 61, 0.45);
+    }
+
+    .ref-link:hover {
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 48px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 10px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    td:first-child {
+      color: var(--bronze);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .appendix {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .appendix p + p {
+      margin-top: 12px;
+    }
+
+    .appendix strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .source {
+      font-size: 12px;
+      color: rgba(156, 150, 139, 0.72);
+      font-style: italic;
+    }
+
+    .status-note {
+      margin-top: 48px;
+      padding: 24px 0;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .status-note strong {
+      color: var(--bronze);
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      text-transform: uppercase;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+    }
+
+    .ins-id {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      word-break: break-all;
+      color: rgba(156, 150, 139, 0.72);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 28px 22px 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a href="index.html" data-en="← ARCHIVE ENTRANCE" data-zh="← 返回档案总入口">← ARCHIVE ENTRANCE</a>
+      <div class="masthead-right">
+        <span>HALL I · 2009 — 2013</span>
+        <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language">中文 / EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hall-kicker" data-en="HALL I · EARLY BITCOIN HISTORY" data-zh="第一展厅 · 比特币早期历史">HALL I · EARLY BITCOIN HISTORY</div>
+      <h1>SILENT INTERMEZZO</h1>
+      <div class="subtitle" data-en="EARLY HISTORY OF BITCOIN (2009–2013)" data-zh="寂静的间奏：比特币早期断代史（2009–2013）">EARLY HISTORY OF BITCOIN (2009–2013)</div>
+
+      <section class="manifesto">
+        <p><strong data-en="A Curated Symmetrical Collection of Rare Sats" data-zh="截取创始时代起源、初商、冲突与永别的四个断面">A Curated Symmetrical Collection of Rare Sats</strong></p>
+        <p data-en="This curated collection captures not mere code, but the profound breath of Bitcoin’s dawn. These eight rare sats, through the beauty of symmetry, encapsulate the first heartbeat of the origin, the first light of commerce, the abyss of darkness, and the creator’s final farewell."
+           data-zh="这个稀有聪合集收藏的并非一串串代码，而是比特币文明黎明时最深邃的呼吸。这八枚稀有聪，以对称之美截取了起源的第一次心跳、商业的初光、黑暗的深渊，以及创始者的永别。">
+          This curated collection captures not mere code, but the profound breath of Bitcoin’s dawn. These eight rare sats, through the beauty of symmetry, encapsulate the first heartbeat of the origin, the first light of commerce, the abyss of darkness, and the creator’s final farewell.
+        </p>
+        <p data-en="The mining of these four pairs is remarkably close in time—ranging from 30 minutes to 5 days—precisely capturing four of the most profound cross-sections of Bitcoin’s early history, like the most moving notes in a silent intermezzo."
+           data-zh="四对聪的挖掘时间高度接近——从 30 分钟到 5 天——精准捕捉了比特币早期最深刻的四个断面，宛如寂静间奏中最动人的几个音符。">
+          The mining of these four pairs is remarkably close in time—ranging from 30 minutes to 5 days—precisely capturing four of the most profound cross-sections of Bitcoin’s early history, like the most moving notes in a silent intermezzo.
+        </p>
+        <p data-en="They serve as eternal archaeological slices on the blockchain, reminding us that beneath the market’s clamor, Bitcoin possesses a traceable, sacred, and tranquil beauty."
+           data-zh="它们是区块链上永恒的考古切片，提醒我们：在市场的喧嚣之下，比特币拥有可追溯、神圣而宁静的美。">
+          They serve as eternal archaeological slices on the blockchain, reminding us that beneath the market’s clamor, Bitcoin possesses a traceable, sacred, and tranquil beauty.
+        </p>
+      </section>
+
+      <h2 data-en="The Four Chapters" data-zh="四个章节">The Four Chapters</h2>
+
+      <article class="chapter-box">
+        <span class="chapter-title" data-en="I · [2009] Breath of Origin" data-zh="第一章 · [2009] 起源之息">I · [2009] Breath of Origin</span>
+        <span class="tag-highlight">ORIGIN</span>
+        <span class="asset-pair">Alpha Uncommon (#11345000000000) &amp; Omega Black Uncommon (#11229999999999)</span>
+        <p class="sig-text"
+           data-en="Capturing the pulse of Bitcoin's first month. Produced only hours apart weeks after the Genesis Block, these satoshis symbolize the inaugural breath of a decentralized world order."
+           data-zh="捕捉比特币生命第一个月（2009 年 1 月）的最初脉动。这对聪产出于创世区块后仅几周，象征去中心化世界秩序的第一次呼吸。">
+          Capturing the pulse of Bitcoin's first month. Produced only hours apart weeks after the Genesis Block, these satoshis symbolize the inaugural breath of a decentralized world order.
+        </p>
+      </article>
+
+      <article class="chapter-box">
+        <span class="chapter-title" data-en="II · [2010] Symmetry and Commerce" data-zh="第二章 · [2010] 对称与初商">II · [2010] Symmetry and Commerce</span>
+        <span class="tag-highlight">CONSENSUS</span>
+        <span class="asset-pair">Pizza Palindrome (#184111111111481) &amp; Pizza Black Uncommon (#186169999999999)</span>
+        <p class="sig-text"
+           data-en="A 15-digit palindromic milestone from the early exploratory phase. Produced only 2 days apart, they capture the fleeting window just before Pizza Day where mathematical symmetry and early commerce converged."
+           data-zh="15 位回文数字的早期探索切片，产出于 Pizza Day 前夕。这对聪相差仅 2 天，捕捉了共识机制与早期商业价值交汇的短暂窗口。">
+          A 15-digit palindromic milestone from the early exploratory phase. Produced only 2 days apart, they capture the fleeting window just before Pizza Day where mathematical symmetry and early commerce converged.
+        </p>
+      </article>
+
+      <article class="chapter-box" id="chapter-iii">
+        <span class="chapter-title" data-en="III · [2013] The Hitman Decision Day" data-zh="第三章 · [2013] 杀手抉择日">III · [2013] The Hitman Decision Day</span>
+        <span class="tag-highlight">CONFLICT</span>
+        <span class="asset-pair">Silkroad Uncommon (#1096212500000000) &amp; Silkroad Black Uncommon (#1096224999999999)</span>
+        <p class="sig-text"
+           data-en="A 30-minute precipice on March 28, 2013. Anchored to the day Ross Ulbricht recorded the first blackmail, these blocks witness the dark overture from extortion to the moral abyss of the Hitman decision. "
+           data-zh="精确落在 2013 年 3 月 28 日 Ross Ulbricht 日记记录首次勒索事件当日区块。这对聪相差仅 30 分钟，记录了勒索诱因开启、次日杀手抉择的黑暗序曲。">
+          A 30-minute precipice on March 28, 2013. Anchored to the day Ross Ulbricht recorded the first blackmail, these blocks witness the dark overture from extortion to the moral abyss of the Hitman decision.
+        </p>
+        <p class="sig-text" style="margin-top:6px;"><a href="#appendix" class="ref-link" data-en="See Appendix A →" data-zh="详见附录 A →">See Appendix A →</a></p>
+      </article>
+
+      <article class="chapter-box" id="chapter-iv">
+        <span class="chapter-title" data-en="IV · [2011] The Moment of Farewell" data-zh="第四章 · [2011] 永别时刻">IV · [2011] The Moment of Farewell</span>
+        <span class="tag-highlight">FINALITY</span>
+        <span class="asset-pair">Alpha Uncommon (#599900000000000) &amp; Black Rare (#604799999999999)</span>
+        <p class="sig-text"
+           data-en="The 5999 sequence emerged the day after Satoshi’s final email (April 24, 2011). Paired with the Black Rare that terminated the difficulty epoch 5 days later, it marks the end of the Satoshi Era."
+           data-zh="“5999”序列产出于中本聪告别邮件次日（2011 年 4 月 24 日），与 5 天后终结该难度周期的 Black Rare 配对，标志中本聪时代的落幕。">
+          The 5999 sequence emerged the day after Satoshi’s final email (April 24, 2011). Paired with the Black Rare that terminated the difficulty epoch 5 days later, it marks the end of the Satoshi Era.
+        </p>
+        <p class="sig-text" style="margin-top:6px;"><a href="#appendix" class="ref-link" data-en="See Appendix B →" data-zh="详见附录 B →">See Appendix B →</a></p>
+      </article>
+
+      <h2 data-en="Technical Inventory" data-zh="技术清单">Technical Inventory</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chapter Tag</th>
+              <th>Rarity Name</th>
+              <th>Ordinal Number</th>
+              <th>Block</th>
+              <th>Timestamp (UTC)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ORIGIN</td><td>Alpha Uncommon</td><td>#11345000000000</td><td>2269</td><td>Jan 29, 2009</td></tr>
+            <tr><td>ORIGIN</td><td>Omega Black Uncommon</td><td>#11229999999999</td><td>2245</td><td>Jan 29, 2009</td></tr>
+            <tr><td>CONSENSUS</td><td>Pizza Palindrome</td><td>#184111111111481</td><td>36822</td><td>Jan 28, 2010</td></tr>
+            <tr><td>CONSENSUS</td><td>Pizza Black Uncommon</td><td>#186169999999999</td><td>37233</td><td>Jan 30, 2010</td></tr>
+            <tr><td>CONFLICT</td><td>Silkroad Uncommon</td><td>#1096212500000000</td><td>228485</td><td>Mar 28, 2013</td></tr>
+            <tr><td>CONFLICT</td><td>Silkroad Black Uncommon</td><td>#1096224999999999</td><td>228489</td><td>Mar 28, 2013</td></tr>
+            <tr><td>FINALITY</td><td>Alpha Uncommon</td><td>#599900000000000</td><td>119980</td><td>Apr 24, 2011</td></tr>
+            <tr><td>FINALITY</td><td>Black Rare</td><td>#604799999999999</td><td>120959</td><td>Apr 30, 2011</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="appendix" data-en="Appendix: Archival Records" data-zh="附录：史料记录">Appendix: Archival Records</h2>
+      <div class="appendix">
+        <p><strong data-en="A. Ross Ulbricht’s Journal (March 28–29, 2013)" data-zh="A. Ross Ulbricht 日记摘录（2013 年 3 月 28–29 日）">A. Ross Ulbricht’s Journal (March 28–29, 2013)</strong></p>
+        <p data-en="Mar 28: “being blackmailed with user info. talking with large distributor (hell’s angels).”"
+           data-zh="3 月 28 日：“被用户信息敲诈。和地狱天使交谈中。”">
+          Mar 28: “being blackmailed with user info. talking with large distributor (hell’s angels).”
+        </p>
+        <p data-en="Mar 29: “commissioned hit on blackmailer with angels.”"
+           data-zh="3 月 29 日：“已委托天使谋杀敲诈者。”">
+          Mar 29: “commissioned hit on blackmailer with angels.”
+        </p>
+        <p class="source" data-en="(Source: U.S. Federal Court Trial Records)" data-zh="（来源：美国联邦法院审判记录）">(Source: U.S. Federal Court Trial Records)</p>
+
+        <p style="margin-top:20px;"><strong data-en="B. Satoshi Nakamoto’s Farewell Email (April 23, 2011)" data-zh="B. 中本聪告别邮件（2011 年 4 月 23 日）">B. Satoshi Nakamoto’s Farewell Email (April 23, 2011)</strong></p>
+        <p data-en="“I've moved on to other things. It's in good hands now.” (To Mike Hearn)"
+           data-zh="“我已转向其他事务。它现在在可靠的人手中。”（致 Mike Hearn）">
+          “I've moved on to other things. It's in good hands now.” (To Mike Hearn)
+        </p>
+        <p class="source" data-en="(Source: Bitcoin Developer Mailing List)" data-zh="（来源：Bitcoin 开发者邮件列表）">(Source: Bitcoin Developer Mailing List)</p>
+      </div>
+
+      <div class="status-note">
+        <span data-en="STATUS: <strong>IN COLLECTION LIST</strong>" data-zh="状态：<strong>馆藏名录</strong>">STATUS: <strong>IN COLLECTION LIST</strong></span>
+        <span data-en="2029 ARCHIVAL PLAN" data-zh="2029 拍卖预案">2029 ARCHIVAL PLAN</span>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://github.com/SilentIntermezzo/silentintermezzo.github.io/tree/main/STRATA" target="_blank" rel="noopener"
+           data-en="PUBLIC PROVENANCE ARCHIVE ↗" data-zh="公开存证库 ↗">PUBLIC PROVENANCE ARCHIVE ↗</a>
+        <a href="chronological-index.html"
+           data-en="CHRONOLOGICAL INDEX 2009–2013 →" data-zh="时间线索引 2009–2013 →">CHRONOLOGICAL INDEX 2009–2013 →</a>
+        <a href="https://x.com/mezzosats" target="_blank" rel="noopener">OFFICIAL: @mezzosats</a>
+      </div>
+      <div>
+        <div style="margin-bottom:6px;" data-en="MASTER INSCRIPTION PROVENANCE" data-zh="主铭文溯源">MASTER INSCRIPTION PROVENANCE</div>
+        <a class="ins-id" href="https://ordinals.com/inscription/a7a8107ac1b3d02f9900ebe190bbbff299d3daeae3da8c495456611623fa55ffi0" target="_blank" rel="noopener">
+          a7a8107ac1b3d02f9900ebe190bbbff299d3daeae3da8c495456611623fa55ffi0
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'silent_intermezzo_lang';
+      let currentLang = 'en';
+
+      function getSavedLang() {
+        try {
+          return localStorage.getItem(STORAGE_KEY) || 'en';
+        } catch (e) {
+          return 'en';
+        }
+      }
+
+      function saveLang(lang) {
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
+      }
+
+      function applyLang(lang) {
+        currentLang = lang === 'zh' ? 'zh' : 'en';
+        document.documentElement.lang = currentLang;
+        saveLang(currentLang);
+
+        document.querySelectorAll('[data-en][data-zh]').forEach((el) => {
+          el.innerHTML = el.getAttribute('data-' + currentLang);
+        });
+
+        document.getElementById('langBtn').textContent =
+          currentLang === 'en' ? '中文 / EN' : 'EN / 中文';
+      }
+
+      document.getElementById('langBtn').addEventListener('click', () => {
+        applyLang(currentLang === 'en' ? 'zh' : 'en');
+      });
+
+      applyLang(getSavedLang());
+    })();
+  </script>
+</body>
+</html>
