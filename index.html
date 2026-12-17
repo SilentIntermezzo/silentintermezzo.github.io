@@ -483,7 +483,8 @@
 
       function getSavedLang() {
         try {
-          return localStorage.getItem(STORAGE_KEY) || 'en';
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved === 'zh' ? 'zh' : 'en';
         } catch (e) {
           return 'en';
         }
@@ -497,8 +498,42 @@
 
       function applyLang(lang) {
         currentLang = lang === 'zh' ? 'zh' : 'en';
-        document.documentElement.lang = currentLang;
+        document.documentElement.setAttribute('lang', currentLang);
         saveLang(currentLang);
 
         document.querySelectorAll('[data-en][data-zh]').forEach((el) => {
           const val = el.getAttribute('data-' + currentLang);
+          if (val !== null) {
+            if (val.indexOf('<') !== -1) {
+              el.innerHTML = val;
+            } else {
+              el.textContent = val;
+            }
+          }
+        });
+
+        const btn = document.getElementById('langBtn');
+        if (btn) {
+          btn.textContent = currentLang === 'en' ? '中文 / EN' : 'EN / 中文';
+        }
+      }
+
+      function init() {
+        applyLang(getSavedLang());
+        const btn = document.getElementById('langBtn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(currentLang === 'en' ? 'zh' : 'en');
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
